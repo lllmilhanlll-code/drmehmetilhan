@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dr. Mehmet İlhan</title>
+<meta name="claude:search" content="Tam ekran bir boya katmanı: sayfaya elli farklı renkte boya dökülmüş gibi görünür. Fare ya da parmak üzerinde gezdikçe boyalar sürüklenir ve renkler birbirine karışır. Etkileşimli boya karıştırma, parmak boyası, sanat tuvali efekti.">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#f4f1ea;overflow:hidden;touch-action:none}
+canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block;cursor:crosshair}
+#ipucu{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);font:500 15px/1.2 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.38);padding:10px 18px;border-radius:99px;pointer-events:none;transition:opacity .8s;backdrop-filter:blur(4px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="tuval" aria-label="Boya katmanı: üzerinde gezdikçe renkler karışır"></canvas>
+<div id="ipucu">Renkleri karıştırmak için üzerinde gezdirin</div>
+<script>
+{
+const cv=document.getElementById('tuval'),cx=cv.getContext('2d');
+const fırça=document.createElement('canvas'),fx=fırça.getContext('2d');
+let W=0,H=0,D=1,R=40,son=null,ilk=true;
+
+// 50 farklı boya rengi: altın açı ile ton, doygunluk ve açıklık çeşitlemesi
+const renkler=Array.from({length:50},(_,i)=>{
+  const h=(i*137.508)%360,s=62+((i*37)%34),l=38+((i*53)%30);
+  return `hsl(${h.toFixed(1)} ${s}% ${l}%)`;
+});
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+function leke(x,y,r,renk){
+  // düzensiz kenarlı ana birikinti
+  const n=22,pts=[];
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2;pts.push([x+Math.cos(a)*r*rnd(.72,1.2),y+Math.sin(a)*r*rnd(.72,1.2)])}
+  cx.fillStyle=renk;cx.beginPath();
+  const m=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];
+  let s=m(pts[n-1],pts[0]);cx.moveTo(s[0],s[1]);
+  for(let i=0;i<n;i++){const p=pts[i],q=m(p,pts[(i+1)%n]);cx.quadraticCurveTo(p[0],p[1],q[0],q[1])}
+  cx.fill();
+  // sıçrayan damlacıklar
+  for(let i=0,k=rnd(6,14);i<k;i++){const a=rnd(0,7),d=r*rnd(1.1,2.1),dr=r*rnd(.03,.13);cx.beginPath();cx.arc(x+Math.cos(a)*d,y+Math.sin(a)*d,dr,0,7);cx.fill()}
+  // aşağı akan birkaç damla izi
+  for(let i=0,k=rnd(0,3)|0;i<k;i++){const ax=x+rnd(-r*.7,r*.7),w=r*rnd(.07,.16),uz=r*rnd(.6,1.8),ay=y+r*.55;
+    cx.beginPath();cx.moveTo(ax-w,ay);cx.lineTo(ax-w*.7,ay+uz);cx.arc(ax,ay+uz,w*.9,Math.PI,0,true);cx.lineTo(ax+w,ay);cx.fill()}
+  // ıslak boya parlaklığı
+  const g=cx.createRadialGradient(x-r*.35,y-r*.4,0,x-r*.35,y-r*.4,r*.7);
+  g.addColorStop(0,'rgba(255,255,255,.22)');g.addColorStop(1,'rgba(255,255,255,0)');
+  cx.fillStyle=g;cx.beginPath();cx.arc(x-r*.35,y-r*.4,r*.7,0,7);cx.fill();
+}
+
+function boyaDök(){
+  cx.fillStyle='#f4f1ea';cx.fillRect(0,0,W,H);
+  const taban=Math.sqrt(W*H/50);
+  const sıra=renkler.map((r,i)=>i).sort(()=>Math.random()-.5);
+  sıra.forEach((i,j)=>{
+    const kol=Math.ceil(Math.sqrt(50*W/H)),sat=Math.ceil(50/kol);
+    const gx=(j%kol+.5)/kol*W+rnd(-.5,.5)*W/kol,gy=((j/kol|0)+.5)/sat*H+rnd(-.5,.5)*H/sat;
+    leke(gx,gy,taban*rnd(.62,.95),renkler[i]);
+  });
+}
+
+function boyut(){
+  const eski=W?(()=>{const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;c.getContext('2d').drawImage(cv,0,0);return c})():null;
+  D=Math.min(devicePixelRatio||1,2);
+  cv.width=innerWidth*D;cv.height=innerHeight*D;W=cv.width;H=cv.height;
+  R=Math.max(26,Math.min(innerWidth,innerHeight)*.06)*D;
+  fırça.width=fırça.height=Math.ceil(R*2);
+  if(eski)cx.drawImage(eski,0,0,W,H);else boyaDök();
+}
+
+// sürükleme: eski noktadaki boyayı alıp yumuşak kenarlı fırçayla yeni noktaya taşır
+function sür(x0,y0,x1,y1){
+  const d=Math.hypot(x1-x0,y1-y0),adım=Math.max(1,Math.ceil(d/(R*.12)));
+  for(let i=1;i<=adım;i++){
+    const t0=(i-1)/adım,t=i/adım;
+    const ax=x0+(x1-x0)*t0,ay=y0+(y1-y0)*t0,bx=x0+(x1-x0)*t,by=y0+(y1-y0)*t;
+    fx.globalCompositeOperation='copy';
+    fx.drawImage(cv,ax-R,ay-R,R*2,R*2,0,0,R*2,R*2);
+    fx.globalCompositeOperation='destination-in';
+    const g=fx.createRadialGradient(R,R,0,R,R,R);
+    g.addColorStop(0,'rgba(0,0,0,.92)');g.addColorStop(.55,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');
+    fx.fillStyle=g;fx.fillRect(0,0,R*2,R*2);
+    cx.drawImage(fırça,bx-R,by-R);
+  }
+}
+
+function hareket(e){
+  const x=e.clientX*D,y=e.clientY*D;
+  if(son)sür(son[0],son[1],x,y);
+  son=[x,y];
+  if(ilk){ilk=false;setTimeout(()=>document.getElementById('ipucu').style.opacity=0,1200)}
+}
+cv.addEventListener('pointermove',hareket);
+cv.addEventListener('pointerdown',e=>{son=[e.clientX*D,e.clientY*D]});
+cv.addEventListener('pointerleave',()=>son=null);
+cv.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')son=null});
+addEventListener('resize',boyut);
+boyut();
+}
+</script>
+</body>
+</html>
