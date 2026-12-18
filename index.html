@@ -3,98 +3,236 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dr. Mehmet İlhan</title>
-<meta name="claude:search" content="Tam ekran bir boya katmanı: sayfaya elli farklı renkte boya dökülmüş gibi görünür. Fare ya da parmak üzerinde gezdikçe boyalar sürüklenir ve renkler birbirine karışır. Etkileşimli boya karıştırma, parmak boyası, sanat tuvali efekti.">
+<title>Dr. Mehmet İlhan | Hipnoterapi</title>
+<meta name="claude:search" content="Hipnoterapi uzmanı bir hekimin tanıtım sitesi. En üstte elli renkte boya dökülmüş gibi görünen ve fareyle gezdikçe renkleri karışan bir tuval var; altında hipnoterapi nedir, seans süreci, sık sorulan sorular ve telefon ile WhatsApp iletişim bölümü yer alıyor.">
+<meta name="description" content="Dr. Mehmet İlhan, hipnoterapi uzmanı. Hipnoterapi nedir, seanslar nasıl geçer, kimler için uygundur? Randevu ve bilgi için 0505 730 99 96.">
+<link rel="canonical" href="https://drmehmetilhan.com/">
+<meta property="og:title" content="Dr. Mehmet İlhan | Hipnoterapi">
+<meta property="og:description" content="Hipnoterapi hakkında sade bilgiler, seans süreci ve iletişim.">
+<meta property="og:url" content="https://drmehmetilhan.com/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='11' cy='12' r='8' fill='%23e8475b'/%3E%3Ccircle cx='21' cy='13' r='8' fill='%23f2b134' opacity='.9'/%3E%3Ccircle cx='16' cy='21' r='8' fill='%235b3fd1' opacity='.85'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Physician","name":"Dr. Mehmet İlhan","description":"Hipnoterapi uzmanı","telephone":"+905057309996","url":"https://drmehmetilhan.com/","medicalSpecialty":"Hipnoterapi"}</script>
 <style>
-:root{color-scheme:light}
-*{box-sizing:border-box;margin:0}
-html,body{height:100%;background:#f4f1ea;overflow:hidden;touch-action:none}
-canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block;cursor:crosshair}
-#ipucu{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);font:500 15px/1.2 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.38);padding:10px 18px;border-radius:99px;pointer-events:none;transition:opacity .8s;backdrop-filter:blur(4px)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{color-scheme:light;--bg:#fbfaf7;--ink:#17181f;--soft:#5d5f6b;--line:#e4e1da;--mor:#5b3fd1;--mor2:#ece8fb;--wa:#1f9d55}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.4vw,46px);margin-bottom:18px}
+h3{font-size:21px;line-height:1.25;margin-bottom:6px}
+a{color:var(--mor)}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:88px 0}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 22px;border-radius:99px;font-weight:600;font-size:16px;text-decoration:none;color:#fff;background:var(--ink);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}.btn.wa{background:var(--wa)}.btn.acik{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--mor);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<canvas id="tuval" aria-label="Boya katmanı: üzerinde gezdikçe renkler karışır"></canvas>
-<div id="ipucu">Renkleri karıştırmak için üzerinde gezdirin</div>
+
+<style>
+#ust{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#f4f1ea}
+#tuval{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:pan-y}
+.kart{position:absolute;left:clamp(16px,5vw,64px);bottom:clamp(20px,7vh,72px);max-width:560px;background:rgba(251,250,247,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:22px;padding:28px 30px 26px;box-shadow:0 20px 60px rgba(20,16,40,.18);pointer-events:none}
+.kart *{pointer-events:auto}
+.kart p.u{font-weight:600;color:var(--mor);font-size:15px;margin-bottom:6px}
+.kart h1{font-size:clamp(36px,6vw,58px);margin-bottom:6px}
+.kart p.a{color:var(--soft);margin-bottom:18px;font-size:16px}
+.kart .bt{display:flex;flex-wrap:wrap;gap:10px}
+#ipucu{position:absolute;right:20px;top:20px;font-size:14px;font-weight:500;color:#fff;background:rgba(0,0,0,.4);padding:8px 15px;border-radius:99px;pointer-events:none;transition:opacity .8s}
+@media(max-width:600px){.kart{left:12px;right:12px;bottom:14px;padding:22px 20px}#ipucu{top:12px;right:12px;font-size:13px}}
+</style>
+<header id="ust">
+ <canvas id="tuval" aria-label="Boya katmanı: üzerinde gezdikçe renkler karışır"></canvas>
+ <div id="ipucu">Renkleri karıştırmak için üzerinde gezdirin</div>
+ <div class="kart">
+  <p class="u">Hipnoterapi</p>
+  <h1>Dr. Mehmet İlhan</h1>
+  <p class="a">Hipnoterapi hakkında bilgi almak ve randevu için bize ulaşabilirsiniz.</p>
+  <div class="bt">
+   <a class="btn" href="tel:+905057309996">0505 730 99 96</a>
+   <a class="btn wa" href="https://wa.me/905057309996?text=Merhaba%2C%20hipnoterapi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+ </div>
+</header>
+
+<style>
+#nedir .g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:start}
+#nedir p+p{margin-top:14px}
+.not{background:var(--mor2);border-radius:18px;padding:26px 28px}
+.not h3{color:var(--mor)}
+.not ul{padding-left:20px;margin-top:8px}.not li+li{margin-top:6px}
+@media(max-width:820px){#nedir .g{grid-template-columns:1fr;gap:32px}}
+</style>
+<section id="nedir"><div class="w g">
+ <div>
+  <h2>Hipnoterapi nedir?</h2>
+  <p>Hipnoz, dikkatin belirli bir noktaya yoğunlaştığı, bedenin gevşediği ve kişinin önerilere daha açık hâle geldiği doğal bir bilinç durumudur. Hipnoterapi ise bu durumun, eğitimli bir hekim tarafından belirli bir amaca yönelik olarak kullanılmasıdır.</p>
+  <p>Filmlerde görüldüğünün aksine hipnoz sırasında kişi uyumaz, kontrolünü kaybetmez ve istemediği bir şeyi yapmaz. Çoğu kişi seans boyunca çevresinin farkındadır, söylenenleri duyar ve seans bittiğinde neler konuşulduğunu hatırlar.</p>
+  <p>Hipnoterapi tek başına bir mucize çözüm değildir. Bazı durumlarda tıbbi tedavinin ve psikoterapinin yanında destekleyici bir yöntem olarak değerlendirilir. Hangi durumda uygun olduğu, ilk görüşmede yapılan değerlendirmeyle belirlenir.</p>
+ </div>
+ <div class="not">
+  <h3>Sık başvurulan konular</h3>
+  <p>Hipnoterapi aşağıdaki gibi konularda, kişinin durumu değerlendirildikten sonra destekleyici olarak ele alınabilir:</p>
+  <ul>
+   <li>Stres ve günlük kaygıyla baş etme</li>
+   <li>Sınav ve sahne kaygısı</li>
+   <li>Uykuya dalmakta güçlük</li>
+   <li>Sigara bırakma sürecine destek</li>
+   <li>Tırnak yeme gibi alışkanlıklar</li>
+   <li>Diş ve tıbbi işlemler öncesi korku</li>
+  </ul>
+ </div>
+</div></section>
+
+<style>
+#surec{background:#fff;border-block:1px solid var(--line)}
+.adim{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:34px;counter-reset:a}
+.adim div{border-top:3px solid var(--ink);padding-top:18px}
+.adim div::before{counter-increment:a;content:counter(a);display:block;font:700 15px Figtree,sans-serif;color:var(--mor);margin-bottom:8px}
+.adim p{color:var(--soft);font-size:16px}
+#surec .gir{max-width:680px;color:var(--soft)}
+@media(max-width:900px){.adim{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.adim{grid-template-columns:1fr}}
+</style>
+<section id="surec"><div class="w">
+ <h2>Seanslar nasıl geçer?</h2>
+ <p class="gir">Her kişinin ihtiyacı farklıdır; seans sayısı ve içeriği ilk görüşmeden sonra birlikte planlanır. Genel akış şöyledir:</p>
+ <div class="adim">
+  <div><h3>Ön görüşme</h3><p>Başvuru nedeni, sağlık geçmişi ve beklentiler konuşulur. Hipnoterapinin uygun olup olmadığı bu aşamada değerlendirilir.</p></div>
+  <div><h3>Bilgilendirme</h3><p>Hipnozun ne olduğu ve ne olmadığı açıklanır, sorular yanıtlanır. Seansa ancak kişi kendini hazır hissettiğinde geçilir.</p></div>
+  <div><h3>Hipnoz seansı</h3><p>Rahat bir ortamda gevşeme ve odaklanma çalışmalarıyla başlanır; ardından hedefe yönelik çalışma yapılır.</p></div>
+  <div><h3>Değerlendirme</h3><p>Seans sonrası deneyim konuşulur. Gerekirse evde yapılabilecek kısa gevşeme çalışmaları önerilir.</p></div>
+ </div>
+</div></section>
+
+<style>
+#uygun .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:10px}
+#uygun .k{border:1px solid var(--line);border-radius:18px;padding:26px 28px;background:#fff}
+#uygun ul{padding-left:20px}#uygun li+li{margin-top:6px}
+#uygun .k.d{background:#fff6f4;border-color:#f3d6cf}
+@media(max-width:760px){#uygun .g{grid-template-columns:1fr}}
+</style>
+<section id="uygun"><div class="w">
+ <h2>Kimler için uygun?</h2>
+ <div class="g">
+  <div class="k"><h3>Genellikle uygun olabilir</h3><ul>
+   <li>Değişim için istekli ve sürece katılmaya hazır olanlar</li>
+   <li>Belirli bir alışkanlık ya da kaygı üzerinde çalışmak isteyenler</li>
+   <li>Tıbbi tedavisinin yanında destek arayanlar</li>
+  </ul></div>
+  <div class="k d"><h3>Önce ayrıntılı değerlendirme gerekir</h3><ul>
+   <li>Psikoz, bipolar bozukluk gibi ağır psikiyatrik tanısı olanlar</li>
+   <li>Epilepsi gibi nörolojik hastalığı olanlar</li>
+   <li>Ağır depresyon ya da intihar düşüncesi olanlar: bu durumda öncelik acil psikiyatrik destektir</li>
+  </ul></div>
+ </div>
+</div></section>
+
+<style>
+#sss{background:#fff;border-block:1px solid var(--line)}
+#sss .w{max-width:860px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;color:var(--mor);flex:none}
+details[open] summary::after{content:"−"}
+details p{color:var(--soft);margin-top:8px}
+</style>
+<section id="sss"><div class="w">
+ <h2>Sık sorulan sorular</h2>
+ <details><summary>Hipnoz sırasında kontrolümü kaybeder miyim?</summary><p>Hayır. Hipnoz sırasında kişi farkındalığını korur ve istediği an gözlerini açıp seansı sonlandırabilir. Değerlerinize ya da isteğinize aykırı bir şey yaptırılamaz.</p></details>
+ <details><summary>Herkes hipnotize olabilir mi?</summary><p>Hipnoza yatkınlık kişiden kişiye değişir. Çoğu kişi belirli bir düzeyde hipnoz deneyimi yaşayabilir; isteklilik ve hekime duyulan güven süreci kolaylaştırır.</p></details>
+ <details><summary>Kaç seans gerekir?</summary><p>Bu, başvuru nedenine ve kişinin seanslara yanıtına göre değişir. Kesin bir sayı ön görüşmeden sonra konuşulur; tek seansta kalıcı sonuç vaat edilmez.</p></details>
+ <details><summary>Seanstan sonra ne hissederim?</summary><p>Çoğu kişi seans sonrasında rahatlamış ve dinlenmiş hisseder. Seans bittikten kısa süre sonra günlük işlerinize dönebilirsiniz.</p></details>
+ <details><summary>Hipnoterapi ilaç tedavimin yerine geçer mi?</summary><p>Hayır. Kullandığınız ilaçları kendi başınıza bırakmayın. Hipnoterapi, gerekiyorsa mevcut tedavinizin yanında destekleyici olarak planlanır.</p></details>
+ <details><summary>Çocuklarla çalışıyor musunuz?</summary><p>Bu konuda ayrıntılı bilgi için lütfen telefon ya da WhatsApp üzerinden ulaşın; durum değerlendirilerek yönlendirme yapılır.</p></details>
+</div></section>
+
+<style>
+#iletisim .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+#iletisim .tel{font:700 clamp(30px,5vw,48px)/1.1 Literata,Georgia,serif;color:var(--ink);text-decoration:none;display:inline-block;margin:6px 0 18px}
+#iletisim .bt{display:flex;flex-wrap:wrap;gap:10px}
+#iletisim .s{color:var(--soft)}
+#iletisim .uyari{font-size:15px;color:var(--soft);border-left:3px solid var(--mor);padding-left:16px}
+@media(max-width:760px){#iletisim .g{grid-template-columns:1fr;gap:24px}}
+footer{padding:28px 0 40px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+</style>
+<section id="iletisim"><div class="w g">
+ <div>
+  <h2>İletişim ve randevu</h2>
+  <p class="s">Bilgi almak ya da randevu oluşturmak için arayabilir veya WhatsApp'tan yazabilirsiniz.</p>
+  <a class="tel" href="tel:+905057309996">0505 730 99 96</a>
+  <div class="bt">
+   <a class="btn" href="tel:+905057309996">Hemen ara</a>
+   <a class="btn wa" href="https://wa.me/905057309996?text=Merhaba%2C%20hipnoterapi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan yaz</a>
+  </div>
+ </div>
+ <p class="uyari">Bu sitedeki bilgiler genel bilgilendirme amaçlıdır ve muayenenin yerini tutmaz. Acil bir durumda ya da kendinize zarar verme düşünceniz varsa lütfen 112'yi arayın.</p>
+</div></section>
+<footer><div class="w">© <span id="yil"></span> Dr. Mehmet İlhan · Hipnoterapi</div></footer>
+
 <script>
 {
-const cv=document.getElementById('tuval'),cx=cv.getContext('2d');
+document.getElementById('yil').textContent=new Date().getFullYear();
+const ust=document.getElementById('ust'),cv=document.getElementById('tuval'),cx=cv.getContext('2d');
 const fırça=document.createElement('canvas'),fx=fırça.getContext('2d');
 let W=0,H=0,D=1,R=40,son=null,ilk=true;
-
-// 50 farklı boya rengi: altın açı ile ton, doygunluk ve açıklık çeşitlemesi
-const renkler=Array.from({length:50},(_,i)=>{
-  const h=(i*137.508)%360,s=62+((i*37)%34),l=38+((i*53)%30);
-  return `hsl(${h.toFixed(1)} ${s}% ${l}%)`;
-});
+const renkler=Array.from({length:50},(_,i)=>{const h=(i*137.508)%360,s=62+((i*37)%34),l=38+((i*53)%30);return `hsl(${h.toFixed(1)} ${s}% ${l}%)`});
 const rnd=(a,b)=>a+Math.random()*(b-a);
-
 function leke(x,y,r,renk){
-  // düzensiz kenarlı ana birikinti
-  const n=22,pts=[];
-  for(let i=0;i<n;i++){const a=i/n*Math.PI*2;pts.push([x+Math.cos(a)*r*rnd(.72,1.2),y+Math.sin(a)*r*rnd(.72,1.2)])}
-  cx.fillStyle=renk;cx.beginPath();
-  const m=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];
-  let s=m(pts[n-1],pts[0]);cx.moveTo(s[0],s[1]);
-  for(let i=0;i<n;i++){const p=pts[i],q=m(p,pts[(i+1)%n]);cx.quadraticCurveTo(p[0],p[1],q[0],q[1])}
-  cx.fill();
-  // sıçrayan damlacıklar
-  for(let i=0,k=rnd(6,14);i<k;i++){const a=rnd(0,7),d=r*rnd(1.1,2.1),dr=r*rnd(.03,.13);cx.beginPath();cx.arc(x+Math.cos(a)*d,y+Math.sin(a)*d,dr,0,7);cx.fill()}
-  // aşağı akan birkaç damla izi
-  for(let i=0,k=rnd(0,3)|0;i<k;i++){const ax=x+rnd(-r*.7,r*.7),w=r*rnd(.07,.16),uz=r*rnd(.6,1.8),ay=y+r*.55;
-    cx.beginPath();cx.moveTo(ax-w,ay);cx.lineTo(ax-w*.7,ay+uz);cx.arc(ax,ay+uz,w*.9,Math.PI,0,true);cx.lineTo(ax+w,ay);cx.fill()}
-  // ıslak boya parlaklığı
-  const g=cx.createRadialGradient(x-r*.35,y-r*.4,0,x-r*.35,y-r*.4,r*.7);
-  g.addColorStop(0,'rgba(255,255,255,.22)');g.addColorStop(1,'rgba(255,255,255,0)');
-  cx.fillStyle=g;cx.beginPath();cx.arc(x-r*.35,y-r*.4,r*.7,0,7);cx.fill();
+ const n=22,pts=[];
+ for(let i=0;i<n;i++){const a=i/n*Math.PI*2;pts.push([x+Math.cos(a)*r*rnd(.72,1.2),y+Math.sin(a)*r*rnd(.72,1.2)])}
+ cx.fillStyle=renk;cx.beginPath();
+ const m=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];
+ let s=m(pts[n-1],pts[0]);cx.moveTo(s[0],s[1]);
+ for(let i=0;i<n;i++){const p=pts[i],q=m(p,pts[(i+1)%n]);cx.quadraticCurveTo(p[0],p[1],q[0],q[1])}
+ cx.fill();
+ for(let i=0,k=rnd(6,14);i<k;i++){const a=rnd(0,7),d=r*rnd(1.1,2.1),dr=r*rnd(.03,.13);cx.beginPath();cx.arc(x+Math.cos(a)*d,y+Math.sin(a)*d,dr,0,7);cx.fill()}
+ for(let i=0,k=rnd(0,3)|0;i<k;i++){const ax=x+rnd(-r*.7,r*.7),w=r*rnd(.07,.16),uz=r*rnd(.6,1.8),ay=y+r*.55;cx.beginPath();cx.moveTo(ax-w,ay);cx.lineTo(ax-w*.7,ay+uz);cx.arc(ax,ay+uz,w*.9,Math.PI,0,true);cx.lineTo(ax+w,ay);cx.fill()}
+ const g=cx.createRadialGradient(x-r*.35,y-r*.4,0,x-r*.35,y-r*.4,r*.7);
+ g.addColorStop(0,'rgba(255,255,255,.22)');g.addColorStop(1,'rgba(255,255,255,0)');
+ cx.fillStyle=g;cx.beginPath();cx.arc(x-r*.35,y-r*.4,r*.7,0,7);cx.fill();
 }
-
 function boyaDök(){
-  cx.fillStyle='#f4f1ea';cx.fillRect(0,0,W,H);
-  const taban=Math.sqrt(W*H/50);
-  const sıra=renkler.map((r,i)=>i).sort(()=>Math.random()-.5);
-  sıra.forEach((i,j)=>{
-    const kol=Math.ceil(Math.sqrt(50*W/H)),sat=Math.ceil(50/kol);
-    const gx=(j%kol+.5)/kol*W+rnd(-.5,.5)*W/kol,gy=((j/kol|0)+.5)/sat*H+rnd(-.5,.5)*H/sat;
-    leke(gx,gy,taban*rnd(.62,.95),renkler[i]);
-  });
+ cx.fillStyle='#f4f1ea';cx.fillRect(0,0,W,H);
+ const taban=Math.sqrt(W*H/50),kol=Math.ceil(Math.sqrt(50*W/H)),sat=Math.ceil(50/kol);
+ renkler.map((r,i)=>i).sort(()=>Math.random()-.5).forEach((i,j)=>{
+  const gx=(j%kol+.5)/kol*W+rnd(-.5,.5)*W/kol,gy=((j/kol|0)+.5)/sat*H+rnd(-.5,.5)*H/sat;
+  leke(gx,gy,taban*rnd(.62,.95),renkler[i]);
+ });
 }
-
 function boyut(){
-  const eski=W?(()=>{const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;c.getContext('2d').drawImage(cv,0,0);return c})():null;
-  D=Math.min(devicePixelRatio||1,2);
-  cv.width=innerWidth*D;cv.height=innerHeight*D;W=cv.width;H=cv.height;
-  R=Math.max(26,Math.min(innerWidth,innerHeight)*.06)*D;
-  fırça.width=fırça.height=Math.ceil(R*2);
-  if(eski)cx.drawImage(eski,0,0,W,H);else boyaDök();
+ const w=ust.clientWidth,h=ust.clientHeight;
+ if(Math.abs(w*D-W)<2&&Math.abs(h*D-H)<2)return;
+ const eski=W?(()=>{const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;c.getContext('2d').drawImage(cv,0,0);return c})():null;
+ D=Math.min(devicePixelRatio||1,2);
+ cv.width=w*D;cv.height=h*D;W=cv.width;H=cv.height;
+ R=Math.max(26,Math.min(w,h)*.06)*D;
+ fırça.width=fırça.height=Math.ceil(R*2);
+ if(eski)cx.drawImage(eski,0,0,W,H);else boyaDök();
 }
-
-// sürükleme: eski noktadaki boyayı alıp yumuşak kenarlı fırçayla yeni noktaya taşır
 function sür(x0,y0,x1,y1){
-  const d=Math.hypot(x1-x0,y1-y0),adım=Math.max(1,Math.ceil(d/(R*.12)));
-  for(let i=1;i<=adım;i++){
-    const t0=(i-1)/adım,t=i/adım;
-    const ax=x0+(x1-x0)*t0,ay=y0+(y1-y0)*t0,bx=x0+(x1-x0)*t,by=y0+(y1-y0)*t;
-    fx.globalCompositeOperation='copy';
-    fx.drawImage(cv,ax-R,ay-R,R*2,R*2,0,0,R*2,R*2);
-    fx.globalCompositeOperation='destination-in';
-    const g=fx.createRadialGradient(R,R,0,R,R,R);
-    g.addColorStop(0,'rgba(0,0,0,.92)');g.addColorStop(.55,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');
-    fx.fillStyle=g;fx.fillRect(0,0,R*2,R*2);
-    cx.drawImage(fırça,bx-R,by-R);
-  }
+ const d=Math.hypot(x1-x0,y1-y0),adım=Math.max(1,Math.ceil(d/(R*.12)));
+ for(let i=1;i<=adım;i++){
+  const t0=(i-1)/adım,t=i/adım,ax=x0+(x1-x0)*t0,ay=y0+(y1-y0)*t0,bx=x0+(x1-x0)*t,by=y0+(y1-y0)*t;
+  fx.globalCompositeOperation='copy';fx.drawImage(cv,ax-R,ay-R,R*2,R*2,0,0,R*2,R*2);
+  fx.globalCompositeOperation='destination-in';
+  const g=fx.createRadialGradient(R,R,0,R,R,R);
+  g.addColorStop(0,'rgba(0,0,0,.92)');g.addColorStop(.55,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');
+  fx.fillStyle=g;fx.fillRect(0,0,R*2,R*2);
+  cx.drawImage(fırça,bx-R,by-R);
+ }
 }
-
-function hareket(e){
-  const x=e.clientX*D,y=e.clientY*D;
-  if(son)sür(son[0],son[1],x,y);
-  son=[x,y];
-  if(ilk){ilk=false;setTimeout(()=>document.getElementById('ipucu').style.opacity=0,1200)}
-}
-cv.addEventListener('pointermove',hareket);
-cv.addEventListener('pointerdown',e=>{son=[e.clientX*D,e.clientY*D]});
-cv.addEventListener('pointerleave',()=>son=null);
+const nokta=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*D,(e.clientY-r.top)*D]};
+cv.addEventListener('pointermove',e=>{const p=nokta(e);if(son)sür(son[0],son[1],p[0],p[1]);son=p;if(ilk){ilk=false;setTimeout(()=>document.getElementById('ipucu').style.opacity=0,1200)}});
+cv.addEventListener('pointerdown',e=>{son=nokta(e)});
+for(const t of['pointerleave','pointercancel'])cv.addEventListener(t,()=>son=null);
 cv.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')son=null});
 addEventListener('resize',boyut);
 boyut();
